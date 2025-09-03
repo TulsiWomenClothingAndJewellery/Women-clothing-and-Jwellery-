@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulsi Women Clothing And Jewellery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d63384;
+            --secondary-color: #ff99cc;
+            --accent-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff8f8;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .product-card {
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .category-btn {
+            margin: 5px;
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            color: white;
+        }
+        
+        .search-container {
+            margin: 20px 0;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .discount {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        /* મોડલ સ્ટાઇલિંગ */
+        .modal-content {
+            border-radius: 15px;
+        }
+        
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #c22571;
+            border-color: #c22571;
+        }
+    </style>
+</head>
+<body>
+    <!-- નેવિગેશન બાર -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Tulsi Women Clothing & Jewellery</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">હોમ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">પ્રોડક્ટ્સ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">કેટેગરી</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">સંપર્ક</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- હીરો સેક્શન -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4">સ્ટાઇલિશ કપડાં અને આભૂષણ</h1>
+            <p class="lead">ટ્રેન્ડી વિમન્સ કપડાં અને ખાસ જુવેલરી આપના સ્ટાઇલ માટે</p>
+        </div>
+    </section>
+
+    <!-- સર્ચ અને ફિલ્ટર સેક્શન -->
+    <section class="container search-container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="input-group mb-3">
+                    <input type="text" id="searchInput" class="form-control" placeholder="પ્રોડક્ટનું નામ અથવા કેટેગરી શોધો...">
+                    <button class="btn btn-outline-secondary" type="button" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <select id="categoryFilter" class="form-select">
+                    <option value="">બધી કેટેગરી</option>
+                    <option value="sarees">સાડી</option>
+                    <option value="dresses">ડ્રેસ</option>
+                    <option value="jewellery">જુવેલરી</option>
+                    <option value="accessories">ઍક્સેસરી</option>
+                </select>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center my-3" id="categoryButtons">
+            <button class="btn btn-outline-primary category-btn" data-category="all">બધા</button>
+            <button class="btn btn-outline-primary category-btn" data-category="sarees">સાડી</button>
+            <button class="btn btn-outline-primary category-btn" data-category="dresses">ડ્રેસ</button>
+            <button class="btn btn-outline-primary category-btn" data-category="jewellery">જુવેલરી</button>
+            <button class="btn btn-outline-primary category-btn" data-category="accessories">ઍક્સેસરી</button>
+        </div>
+    </section>
+
+    <!-- પ્રોડક્ટ્સ સેક્શન -->
+    <section class="container" id="products">
+        <h2 class="text-center mb-4">અમારા પ્રોડક્ટ્સ</h2>
+        <div class="row" id="productList">
+            <!-- પ્રોડક્ટ્સ અહીં જનરેટ થશે -->
+        </div>
+    </section>
+
+    <!-- ઓર્ડર મોડલ -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderModalLabel">ઓર્ડર ફોર્મ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <input type="hidden" id="selectedProduct" name="selectedProduct">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="customerName" class="form-label">તમારું પૂરું નામ</label>
+                                <input type="text" class="form-control" id="customerName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="customerPhone" class="form-label">મોબાઇલ નંબર</label>
+                                <input type="tel" class="form-control" id="customerPhone" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="customerEmail" class="form-label">ઇમેઇલ આઈડી</label>
+                                <input type="email" class="form-control" id="customerEmail">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="customerAddress" class="form-label">સંપૂર્ણ સરનામું</label>
+                                <textarea class="form-control" id="customerAddress" rows="2" required></textarea>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="landmark" class="form-label">લેન્ડમાર્ક</label>
+                                <input type="text" class="form-control" id="landmark" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">શું તમે તમારો ઓર્ડર કન્ફર્મ કરો છો?</label>
+                                <div class="d-flex">
+                                    <div class="form-check me-3">
+                                        <input class="form-check-input" type="radio" name="orderConfirmation" id="confirmYes" value="yes" required>
+                                        <label class="form-check-label" for="confirmYes">હા</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="orderConfirmation" id="confirmNo" value="no">
+                                        <label class="form-check-label" for="confirmNo">ના</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">બંધ કરો</button>
+                    <button type="button" class="btn btn-primary" id="submitOrder">વોટ્સએપ પર મોકલો</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- વોટ્સએપ ફ્લોટિંગ બટન -->
+    <a href="https://wa.me/918490009044?text=હું%20ખરીદી%20કરવા%20માં%20રુચિ%20રાખું%20છું" class="whatsapp-btn" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <i class="fab fa-whatsapp me-2"></i> Buy Now
+    </a>
+
+    <!-- ફૂટર -->
+    <footer class="text-center">
+        <div class="container">
+            <p>© 2023 Tulsi Women Clothing And Jewellery. All rights reserved.</p>
+            <p>ફોન: +91 8490009044 | ઇમેઇલ: info@tulsiwomens.com</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // નમૂના પ્રોડક્ટ ડેટા
+        const products = [
+            {
+                id: 1,
+                name: "રેશમી સાડી",
+                price: "₹2,499",
+                originalPrice: "₹3,200",
+                image: "https://images.unsplash.com/photo-1569981895971-dfaff8cc6a12?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                category: "sarees",
+                description: "ખૂબ જ સુંદર હાથથી બનાવેલી રેશમી સાડી"
+            },
+            {
+                id: 2,
+                name: "ચોકડીની હાર",
+                price: "₹1,599",
+                originalPrice: "₹2,000",
+                image: "https://images.unsplash.com/photo-1596944946755-64a80ed67984?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                category: "jewellery",
+                description: "પારંપારિક ચોકડીની હાર સોનેરી ઢબમાં"
+            },
+            {
+                id: 3,
+                name: "પાર્ટી ડ્રેસ",
+                price: "₹3,200",
+                originalPrice: "₹4,000",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                category: "dresses",
+                description: "શૈલિશ અને આરામદાયક પાર્ટી ડ્રેસ"
+            },
+            {
+                id: 4,
+                name: "બેગ",
+                price: "₹1,299",
+                originalPrice: "₹1,800",
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                category: "accessories",
+                description: "સ્ટાઇલિશ હેન્ડબેગ બધી જરૂરિયાતો માટે"
+            },
+            {
+                id: 5,
+                name: "કાચની ચૂડી",
+                price: "₹899",
+                originalPrice: "₹1,200",
+                image: "https://images.unsplash.com/photo-1611598818404-2350dcc094ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                category: "jewellery",
+                description: "રંગબેરંગી કાચની ચૂડી સેટ"
+            },
+            {
+                id: 6,
+                name: "કટારી વર્ક સાડી",
+                price: "₹3,799",
+                originalPrice: "₹4,500",
+                image: "https://images.unsplash.com/photo-1571875080012-6982d7c77e3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                category: "sarees",
+                description: "પારંપારિક કટારી વર્ક સાથેની સુંદર સાડી"
+            }
+        ];
+
+        // પ્રોડક્ટ્સ ડિસ્પ્લે કરવા
+        function displayProducts(productsArray) {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+            
+            productsArray.forEach(product => {
+                const discount = Math.round((1 - parseFloat(product.price.replace('₹', '').replace(',', '')) / 
+                    parseFloat(product.originalPrice.replace('₹', '').replace(',', ''))) * 100);
+                
+                productList.innerHTML += `
+                    <div class="col-md-4 mb-4 product-item" data-category="${product.category}">
+                        <div class="card product-card">
+                            <img src="${product.image}" class="card-img-top product-img" alt="${product.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${product.name}</h5>
+                                <p class="card-text">${product.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="price">${product.price}</span>
+                                    <span class="discount">${product.originalPrice}</span>
+                                    <span class="badge bg-danger">${discount}% off</span>
+                                </div>
+                                <button class="whatsapp-btn mt-3 order-btn" data-product-id="${product.id}" data-product-name="${product.name}">
+                                    <i class="fab fa-whatsapp me-2"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // ઓર્ડર બટન માટે ઇવેન્ટ લિસનર્સ ઉમેરો
+            document.querySelectorAll('.order-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    const productName = this.getAttribute('data-product-name');
+                    
+                    // પસંદ કરેલ પ્રોડક્ટ સેવ કરો
+                    document.getElementById('selectedProduct').value = productId;
+                    
+                    // મોડલ શીર્ષક બદલો
+                    document.getElementById('orderModalLabel').textContent = `${productName} - ઓર્ડર`;
+                    
+                    // મોડલ દર્શાવો
+                    const orderModal = new bootstrap.Modal(document.getElementById('orderModal'));
+                    orderModal.show();
+                });
+            });
+        }
+
+        // ફિલ્ટર પ્રોડક્ટ્સ
+        function filterProducts() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const selectedCategory = document.getElementById('categoryFilter').value;
+            
+            const filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchText) || 
+                                    product.description.toLowerCase().includes(searchText);
+                const matchesCategory = selectedCategory === '' || product.category === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+            
+            displayProducts(filteredProducts);
+        }
+
+        // ફોર્મ સબમિટ કરો
+        document.getElementById('submitOrder').addEventListener('click', function() {
+            // ફોર્મ ડેટા એકત્રિત કરો
+            const productId = document.getElementById('selectedProduct').value;
+            const product = products.find(p => p.id == productId);
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            const customerAddress = document.getElementById('customerAddress').value;
+            const landmark = document.getElementById('landmark').value;
+            const orderConfirmation = document.querySelector('input[name="orderConfirmation"]:checked').value;
+            
+            // વોટ્સએપ મેસેજ તૈયાર કરો
+            const message = `નમસ્તે, મને નીચેનો ઓર્ડર મૂકવો છે:%0A%0A` +
+                           `*પ્રોડક્ટ:* ${product.name}%0A` +
+                           `*કિંમત:* ${product.price}%0A` +
+                           `*ગ્રાહકનું નામ:* ${customerName}%0A` +
+                           `*ફોન નંબર:* ${customerPhone}%0A` +
+                           `*ઇમેઇલ:* ${customerEmail}%0A` +
+                           `*સરનામું:* ${customerAddress}%0A` +
+                           `*લેન્ડમાર્ક:* ${landmark}%0A` +
+                           `*ઓર્ડર કન્ફર્મેશન:* ${orderConfirmation === 'yes' ? 'હા' : 'ના'}%0A%0A` +
+                           `કૃપા કરીને આ ઓર્ડર પ્રોસેસ કરો.`;
+            
+            // વોટ્સએપ લિંક ખોલો
+            window.open(`https://wa.me/918490009044?text=${message}`, '_blank');
+            
+            // મોડલ બંધ કરો
+            const orderModal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+            orderModal.hide();
+            
+            // ફોર્મ રીસેટ કરો
+            document.getElementById('orderForm').reset();
+        });
+
+        // પેજ લોડ થયે પ્રોડક્ટ્સ ડિસ્પ્લે કરો
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts(products);
+            
+            // ઇવેન્ટ લિસનર્સ
+            document.getElementById('searchInput').addEventListener('input', filterProducts);
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('searchButton').addEventListener('click', filterProducts);
+            
+            // કેટેગરી બટન માટે
+            document.querySelectorAll('.category-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    if (category === 'all') {
+                        displayProducts(products);
+                    } else {
+                        const filteredProducts = products.filter(product => product.category === category);
+                        displayProducts(filteredProducts);
+                    }
+                });
+   
